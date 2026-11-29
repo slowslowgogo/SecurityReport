@@ -1,0 +1,832 @@
+[
+  {
+    "uid": "0440e1e733b3f3c8a137e8f970109e27",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138108 - plexand-ai plandex Server settings_helpers.go GetPlanSettings failing open",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138108",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138108\n  <br />\n  <strong>Published :</strong> Nov. 29, 2026, 3 a.m. | 14 minutes ago\n  <br />\n  <strong>Description :</strong>A vulnerability was identified in plexand-ai plandex up to 2.2.1. This impacts the function GetPlanSettings of the file app/server/db/settings_helpers.go of the component Server. The manipulation leads to not failing securely. Remote exploitation of the attack is possible. The exploit is publicly available and might be used. The project was informed of the problem early through an issue report but has not responded yet.\n  <br />\n  <strong>Severity:</strong> 0.0 | NA\n  <br />\n  Visit the link for more details, such as CVSS details, affected products, timeline, and more...",
+    "pub_date": "2026-11-29T03:00:32+00:00",
+    "cve_ids": [
+      "CVE-2026-138108"
+    ],
+    "cvss": 5.3,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 5.3,
+      "description": "A vulnerability was identified in plexand-ai plandex up to 2.2.1. This impacts the function GetPlanSettings of the file app/server/db/settings_helpers.go of the component Server. The manipulation leads to not failing securely. Remote exploitation of the attack is possible. The exploit is publicly av",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138108 - plexand-ai plandex Server settin",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "f34ababb3b447b6397a2c17e337544fe",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138107 - nextlevelbuilder GoClaw Gateway Sandbox gateway_setup.go setupToolRegistry failing open",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138107",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138107\n  <br />\n  <strong>Published :</strong> Nov. 29, 2026, 2:45 a.m. | 29 minutes ago\n  <br />\n  <strong>Description :</strong>A vulnerability was determined in nextlevelbuilder GoClaw up to 3.15.0-beta.233. This affects the function setupToolRegistry of the file cmd/gateway_setup.go of the component Gateway Sandbox. Executing a manipulation can lead to not failing securely. The attack may be launched remotely. The exploit has been publicly disclosed and may be utilized. Upgrading to version 3.15.0-beta.234 mitigates this issue. This patch is called d898d7ccf1d95707e64882169f5c6636a11a2987. It is recommended to upgrade the affected component.\n  <br />\n  <strong>Severity:</strong> 0.0 | NA\n  <br />\n  Visit the link for more details, such as CVSS details,",
+    "pub_date": "2026-11-29T02:45:27+00:00",
+    "cve_ids": [
+      "CVE-2026-138107"
+    ],
+    "cvss": 6.3,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 6.3,
+      "description": "A vulnerability was determined in nextlevelbuilder GoClaw up to 3.15.0-beta.233. This affects the function setupToolRegistry of the file cmd/gateway_setup.go of the component Gateway Sandbox. Executing a manipulation can lead to not failing securely. The attack may be launched remotely. The exploit ",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138107 - nextlevelbuilder GoClaw Gateway ",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "83aef9ba91784cb0413611ac7e3b8fbb",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138106 - Sipeed PicoClaw Process Approval Hook agent.go ReloadProviderAndConfig improper authorization",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138106",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138106\n  <br />\n  <strong>Published :</strong> Nov. 29, 2026, 2:30 a.m. | 44 minutes ago\n  <br />\n  <strong>Description :</strong>A vulnerability was found in Sipeed PicoClaw up to 0.5.3. The impacted element is the function ReloadProviderAndConfig of the file pkg/agent/agent.go of the component Process Approval Hook. Performing a manipulation results in improper authorization. The attack may be initiated remotely. The exploit has been made public and could be used. Upgrading to version 0.5.4 is sufficient to resolve this issue. The patch is named 63bb557329c048f6669c874a1233e5347c7d0607. Upgrading the affected component is recommended.\n  <br />\n  <strong>Severity:</strong> 0.0 | NA\n  <br />\n  Visit the link for more details, such as CVSS details, affected",
+    "pub_date": "2026-11-29T02:30:20+00:00",
+    "cve_ids": [
+      "CVE-2026-138106"
+    ],
+    "cvss": 6.3,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 6.3,
+      "description": "A vulnerability was found in Sipeed PicoClaw up to 0.5.3. The impacted element is the function ReloadProviderAndConfig of the file pkg/agent/agent.go of the component Process Approval Hook. Performing a manipulation results in improper authorization. The attack may be initiated remotely. The exploit",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138106 - Sipeed PicoClaw Process Approval",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "39eac6757989cb9964c4d4538d6eedff",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138104 - ssssssss-team magic-api Workbench Push MagicWorkbenchController.java push server-side request forgery",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138104",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138104\n  <br />\n  <strong>Published :</strong> Nov. 29, 2026, 2:18 a.m. | 57 minutes ago\n  <br />\n  <strong>Description :</strong>A flaw has been found in ssssssss-team magic-api up to 2.2.2. Impacted is the function push of the file magic-api/src/main/java/org/ssssssss/magicapi/core/web/MagicWorkbenchController.java of the component Workbench Push Interface. This manipulation of the argument magic-push-target causes server-side request forgery. The attack can be initiated remotely. The exploit has been published and may be used. The project was informed of the problem early through an issue report but has not responded yet.\n  <br />\n  <strong>Severity:</strong> 5.5 | MEDIUM\n  <br />\n  Visit the link for more details, such as CVSS details, affected product",
+    "pub_date": "2026-11-29T02:18:08+00:00",
+    "cve_ids": [
+      "CVE-2026-138104"
+    ],
+    "cvss": 5.3,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 5.3,
+      "description": "A flaw has been found in ssssssss-team magic-api up to 2.2.2. Impacted is the function push of the file magic-api/src/main/java/org/ssssssss/magicapi/core/web/MagicWorkbenchController.java of the component Workbench Push Interface. This manipulation of the argument magic-push-target causes server-si",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138104 - ssssssss-team magic-api Workbenc",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "db7eabfbed24004dae7963c27e8e868a",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138103 - ssssssss-team magic-api magic-api-core resource save API MagicResourceController.java saveFile code injection",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138103",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138103\n  <br />\n  <strong>Published :</strong> Nov. 29, 2026, 2:18 a.m. | 57 minutes ago\n  <br />\n  <strong>Description :</strong>A vulnerability was detected in ssssssss-team magic-api up to 2.2.2. This issue affects the function saveFile of the file MagicResourceController.java of the component magic-api-core resource save API. The manipulation results in code injection. It is possible to launch the attack remotely. The exploit is now public and may be used. The project was informed of the problem early through an issue report but has not responded yet.\n  <br />\n  <strong>Severity:</strong> 7.5 | HIGH\n  <br />\n  Visit the link for more details, such as CVSS details, affected products, timeline, and more...",
+    "pub_date": "2026-11-29T02:18:08+00:00",
+    "cve_ids": [
+      "CVE-2026-138103"
+    ],
+    "cvss": 7.3,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 7.3,
+      "description": "A vulnerability was detected in ssssssss-team magic-api up to 2.2.2. This issue affects the function saveFile of the file MagicResourceController.java of the component magic-api-core resource save API. The manipulation results in code injection. It is possible to launch the attack remotely. The expl",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138103 - ssssssss-team magic-api magic-ap",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "ad140e96da511a93922f3dff34fc3d76",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138102 - D-Link DIR-620S Diagnostic anweb os command injection",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138102",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138102\n  <br />\n  <strong>Published :</strong> Nov. 29, 2026, 2:18 a.m. | 57 minutes ago\n  <br />\n  <strong>Description :</strong>A security vulnerability has been detected in D-Link DIR-620S 4.0.2. This vulnerability affects unknown code of the file /usr/sbin/anweb of the component Diagnostic Handler. The manipulation of the argument I leads to os command injection. It is possible to initiate the attack remotely. The exploit has been disclosed publicly and may be used.\n  <br />\n  <strong>Severity:</strong> 9.9 | CRITICAL\n  <br />\n  Visit the link for more details, such as CVSS details, affected products, timeline, and more...",
+    "pub_date": "2026-11-29T02:18:08+00:00",
+    "cve_ids": [
+      "CVE-2026-138102"
+    ],
+    "cvss": 9.9,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 9.9,
+      "description": "A security vulnerability has been detected in D-Link DIR-620S 4.0.2. This vulnerability affects unknown code of the file /usr/sbin/anweb of the component Diagnostic Handler. The manipulation of the argument I leads to os command injection. It is possible to initiate the attack remotely. The exploit ",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138102 - D-Link DIR-620S Diagnostic anweb",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "75592ea44350a30751d9f2a5eac5c059",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138101 - MassGen Subagent Delegation System manager.py _generate_subagent_yaml_config improper authorization",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138101",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138101\n  <br />\n  <strong>Published :</strong> Nov. 29, 2026, 2:18 a.m. | 57 minutes ago\n  <br />\n  <strong>Description :</strong>A weakness has been identified in MassGen up to 0.1.97. This affects the function _generate_subagent_yaml_config of the file massgen/subagent/manager.py of the component Subagent Delegation System. Executing a manipulation can lead to improper authorization. The attack may be performed from remote. The exploit has been made available to the public and could be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.\n  <br />\n  <strong>Severity:</strong> 6.5 | MEDIUM\n  <br />\n  Visit the link for more details, such as CVSS details, affected products, timeline, and more...",
+    "pub_date": "2026-11-29T02:18:08+00:00",
+    "cve_ids": [
+      "CVE-2026-138101"
+    ],
+    "cvss": 6.3,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 6.3,
+      "description": "A weakness has been identified in MassGen up to 0.1.97. This affects the function _generate_subagent_yaml_config of the file massgen/subagent/manager.py of the component Subagent Delegation System. Executing a manipulation can lead to improper authorization. The attack may be performed from remote. ",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138101 - MassGen Subagent Delegation Syst",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "d7aa427b4a2a670829e80df876f33212",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138105 - ssssssss-team magic-api Datasource JDBC Test Endpoint test code injection",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138105",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138105\n  <br />\n  <strong>Published :</strong> Nov. 29, 2026, 2:15 a.m. | 59 minutes ago\n  <br />\n  <strong>Description :</strong>A vulnerability has been found in ssssssss-team magic-api 2.2.2. The affected element is an unknown function of the file /magic/web/datasource/jdbc/test of the component Datasource JDBC Test Endpoint. Such manipulation of the argument driverClassName leads to code injection. The attack can be launched remotely. The exploit has been disclosed to the public and may be used. The project was informed of the problem early through an issue report but has not responded yet.\n  <br />\n  <strong>Severity:</strong> 0.0 | NA\n  <br />\n  Visit the link for more details, such as CVSS details, affected products, timeline, and more...",
+    "pub_date": "2026-11-29T02:15:24+00:00",
+    "cve_ids": [
+      "CVE-2026-138105"
+    ],
+    "cvss": 7.3,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 7.3,
+      "description": "A vulnerability has been found in ssssssss-team magic-api 2.2.2. The affected element is an unknown function of the file /magic/web/datasource/jdbc/test of the component Datasource JDBC Test Endpoint. Such manipulation of the argument driverClassName leads to code injection. The attack can be launch",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138105 - ssssssss-team magic-api Datasour",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "06b86381a006d9a14c3cefd8f4584505",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138100 - MassGen _filesystem_manager.py __init__ protection mechanism",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138100",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138100\n  <br />\n  <strong>Published :</strong> Nov. 29, 2026, 1:16 a.m. | 1 hour, 58 minutes ago\n  <br />\n  <strong>Description :</strong>A security flaw has been discovered in MassGen up to 0.1.97. Affected by this issue is the function __init__ of the file massgen/filesystem_manager/_filesystem_manager.py. Performing a manipulation results in protection mechanism failure. The attack is possible to be carried out remotely. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.\n  <br />\n  <strong>Severity:</strong> 7.5 | HIGH\n  <br />\n  Visit the link for more details, such as CVSS details, affected products, timeline, and more...",
+    "pub_date": "2026-11-29T01:16:58+00:00",
+    "cve_ids": [
+      "CVE-2026-138100"
+    ],
+    "cvss": 7.3,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 7.3,
+      "description": "A security flaw has been discovered in MassGen up to 0.1.97. Affected by this issue is the function __init__ of the file massgen/filesystem_manager/_filesystem_manager.py. Performing a manipulation results in protection mechanism failure. The attack is possible to be carried out remotely. The exploi",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138100 - MassGen _filesystem_manager.py _",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "a4dcad381c4afd5bdcdbbeb49a8de7fe",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138099 - Tenda AC10U ATE Service readUsb out-of-bounds write",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138099",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138099\n  <br />\n  <strong>Published :</strong> Nov. 29, 2026, 1:16 a.m. | 1 hour, 58 minutes ago\n  <br />\n  <strong>Description :</strong>A vulnerability was identified in Tenda AC10U 1.18.6. Affected by this vulnerability is the function readUsb of the component ATE Service. Such manipulation leads to out-of-bounds write. The attack can be executed remotely. The exploit is publicly available and might be used.\n  <br />\n  <strong>Severity:</strong> 7.8 | HIGH\n  <br />\n  Visit the link for more details, such as CVSS details, affected products, timeline, and more...",
+    "pub_date": "2026-11-29T01:16:58+00:00",
+    "cve_ids": [
+      "CVE-2026-138099"
+    ],
+    "cvss": 7.5,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 7.5,
+      "description": "A vulnerability was identified in Tenda AC10U 1.18.6. Affected by this vulnerability is the function readUsb of the component ATE Service. Such manipulation leads to out-of-bounds write. The attack can be executed remotely. The exploit is publicly available and might be used.",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138099 - Tenda AC10U ATE Service readUsb ",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "0698066e30688c99a33dcde8907a3616",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138098 - weison-tech yii2-cms RBAC Authorization common.php improper authorization",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138098",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138098\n  <br />\n  <strong>Published :</strong> Nov. 29, 2026, 1:16 a.m. | 1 hour, 58 minutes ago\n  <br />\n  <strong>Description :</strong>A vulnerability was determined in weison-tech yii2-cms up to 1.0.2. Affected is an unknown function of the file protected/core/config/common.php of the component RBAC Authorization. This manipulation causes improper authorization. Remote exploitation of the attack is possible.\n  <br />\n  <strong>Severity:</strong> 7.5 | HIGH\n  <br />\n  Visit the link for more details, such as CVSS details, affected products, timeline, and more...",
+    "pub_date": "2026-11-29T01:16:57+00:00",
+    "cve_ids": [
+      "CVE-2026-138098"
+    ],
+    "cvss": 7.3,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 7.3,
+      "description": "A vulnerability was determined in weison-tech yii2-cms up to 1.0.2. Affected is an unknown function of the file protected/core/config/common.php of the component RBAC Authorization. This manipulation causes improper authorization. Remote exploitation of the attack is possible.",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138098 - weison-tech yii2-cms RBAC Author",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "d71243c594b54328e03a9545ce5299d6",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138097 - weison-tech yii2-cms RBAC Admin AccessControl.php isActive authorization",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138097",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138097\n  <br />\n  <strong>Published :</strong> Nov. 29, 2026, 1:16 a.m. | 1 hour, 58 minutes ago\n  <br />\n  <strong>Description :</strong>A vulnerability was found in weison-tech yii2-cms up to 1.0.2. This impacts the function isActive of the file AccessControl.php of the component RBAC Admin Module. The manipulation results in missing authorization. The attack may be launched remotely.\n  <br />\n  <strong>Severity:</strong> 7.5 | HIGH\n  <br />\n  Visit the link for more details, such as CVSS details, affected products, timeline, and more...",
+    "pub_date": "2026-11-29T01:16:57+00:00",
+    "cve_ids": [
+      "CVE-2026-138097"
+    ],
+    "cvss": 7.3,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 7.3,
+      "description": "A vulnerability was found in weison-tech yii2-cms up to 1.0.2. This impacts the function isActive of the file AccessControl.php of the component RBAC Admin Module. The manipulation results in missing authorization. The attack may be launched remotely.",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138097 - weison-tech yii2-cms RBAC Admin ",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "f9a5c2c6a27aa6bcb00b567d84859e6a",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138096 - weison-tech yii2-cms Admin Auto-Login Identity Cookie web.php improper authentication",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138096",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138096\n  <br />\n  <strong>Published :</strong> Nov. 29, 2026, 12:16 a.m. | 2 hours, 58 minutes ago\n  <br />\n  <strong>Description :</strong>A vulnerability has been found in weison-tech yii2-cms up to 1.0.2. This affects an unknown function of the file protected/core/config/web.php of the component Admin Auto-Login Identity Cookie. The manipulation leads to improper authentication. The attack may be initiated remotely.\n  <br />\n  <strong>Severity:</strong> 7.5 | HIGH\n  <br />\n  Visit the link for more details, such as CVSS details, affected products, timeline, and more...",
+    "pub_date": "2026-11-29T00:16:58+00:00",
+    "cve_ids": [
+      "CVE-2026-138096"
+    ],
+    "cvss": 7.3,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 7.3,
+      "description": "A vulnerability has been found in weison-tech yii2-cms up to 1.0.2. This affects an unknown function of the file protected/core/config/web.php of the component Admin Auto-Login Identity Cookie. The manipulation leads to improper authentication. The attack may be initiated remotely.",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138096 - weison-tech yii2-cms Admin Auto-",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "afbc663ebcfaf08afd3a756b80ab701c",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138094 - ggml-org llama.cpp ggml ggml.c ggml_acc_impl numeric truncation error",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138094",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138094\n  <br />\n  <strong>Published :</strong> Nov. 29, 2026, 12:16 a.m. | 2 hours, 58 minutes ago\n  <br />\n  <strong>Description :</strong>A security vulnerability has been detected in ggml-org llama.cpp up to 0.6.0. Impacted is the function ggml_acc_impl of the file ggml/src/ggml.c of the component ggml Handler. Such manipulation leads to numeric truncation error. The attack can only be performed from a local environment. Upgrading to version 0.7.0 is recommended to address this issue. The name of the patch is 8ae386707bed05f02354dbfc6fa5ee0cf58e5f0f. It is recommended to upgrade the affected component.\n  <br />\n  <strong>Severity:</strong> 4.8 | MEDIUM\n  <br />\n  Visit the link for more details, such as CVSS details, affected products, timeline, and mor",
+    "pub_date": "2026-11-29T00:16:58+00:00",
+    "cve_ids": [
+      "CVE-2026-138094"
+    ],
+    "cvss": 4.4,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 4.4,
+      "description": "A security vulnerability has been detected in ggml-org llama.cpp up to 0.6.0. Impacted is the function ggml_acc_impl of the file ggml/src/ggml.c of the component ggml Handler. Such manipulation leads to numeric truncation error. The attack can only be performed from a local environment. Upgrading to",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138094 - ggml-org llama.cpp ggml ggml.c g",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "5c21083f474f2305d97a3ad6e2575759",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138093 - alexander-torosh yona-cms Admin Login Endpoint IndexController.php loginAction sql injection",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138093",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138093\n  <br />\n  <strong>Published :</strong> Nov. 29, 2026, 12:16 a.m. | 2 hours, 58 minutes ago\n  <br />\n  <strong>Description :</strong>A weakness has been identified in alexander-torosh yona-cms up to 0.5.0. This issue affects the function loginAction of the file app/modules/Admin/Controller/IndexController.php of the component Admin Login Endpoint. This manipulation causes sql injection. It is possible to initiate the attack remotely.\n  <br />\n  <strong>Severity:</strong> 7.5 | HIGH\n  <br />\n  Visit the link for more details, such as CVSS details, affected products, timeline, and more...",
+    "pub_date": "2026-11-29T00:16:58+00:00",
+    "cve_ids": [
+      "CVE-2026-138093"
+    ],
+    "cvss": 7.3,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 7.3,
+      "description": "A weakness has been identified in alexander-torosh yona-cms up to 0.5.0. This issue affects the function loginAction of the file app/modules/Admin/Controller/IndexController.php of the component Admin Login Endpoint. This manipulation causes sql injection. It is possible to initiate the attack remot",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138093 - alexander-torosh yona-cms Admin ",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "c6c948e0e12d56c6e1ca6f9a5110b7a3",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138092 - ggml-org llama.cpp Ggml Tensor Library Roll Operation ggml.c ggml_roll integer overflow",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138092",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138092\n  <br />\n  <strong>Published :</strong> Nov. 29, 2026, 12:16 a.m. | 2 hours, 58 minutes ago\n  <br />\n  <strong>Description :</strong>A security flaw has been discovered in ggml-org llama.cpp up to 0.8.0. This vulnerability affects the function ggml_roll of the file ggml/src/ggml.c of the component Ggml Tensor Library Roll Operation. The manipulation results in integer overflow. The attack needs to be approached locally. Upgrading to version 0.9.0 is able to resolve this issue. The patch is identified as 0978a6e9022fb9bd6874b86154ee304e81929b9f. It is suggested to upgrade the affected component.\n  <br />\n  <strong>Severity:</strong> 5.3 | MEDIUM\n  <br />\n  Visit the link for more details, such as CVSS details, affected products, timeline, and more...",
+    "pub_date": "2026-11-29T00:16:57+00:00",
+    "cve_ids": [
+      "CVE-2026-138092"
+    ],
+    "cvss": 5.3,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 5.3,
+      "description": "A security flaw has been discovered in ggml-org llama.cpp up to 0.8.0. This vulnerability affects the function ggml_roll of the file ggml/src/ggml.c of the component Ggml Tensor Library Roll Operation. The manipulation results in integer overflow. The attack needs to be approached locally. Upgrading",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138092 - ggml-org llama.cpp Ggml Tensor L",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "b28a8336f1982983c0c8df0583bc6dae",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-84040 - Rejected reason: This CVE ID has been rejected or",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-84040",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-84040\n  <br />\n  <strong>Published :</strong> Nov. 28, 2026, 11:16 p.m. | 3 hours, 58 minutes ago\n  <br />\n  <strong>Description :</strong>Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.\n  <br />\n  <strong>Severity:</strong> 0.0 | NA\n  <br />\n  Visit the link for more details, such as CVSS details, affected products, timeline, and more...",
+    "pub_date": "2026-11-28T23:16:58+00:00",
+    "cve_ids": [
+      "CVE-2026-84040"
+    ],
+    "cvss": null,
+    "kev": false,
+    "nvd_data": null,
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-84040 - Rejected reason: This CVE ID has ",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "9a825b0e6a3ee09de50a1385070c72f2",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138091 - Tenda AC10U Web UI telnet TendaTelnet missing authentication",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138091",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138091\n  <br />\n  <strong>Published :</strong> Nov. 28, 2026, 11:16 p.m. | 3 hours, 58 minutes ago\n  <br />\n  <strong>Description :</strong>A vulnerability was identified in Tenda AC10U 15.03.06.48. This affects the function TendaTelnet of the file /goform/telnet of the component Web UI. The manipulation leads to missing authentication. The attack is possible to be carried out remotely. The exploit is publicly available and might be used.\n  <br />\n  <strong>Severity:</strong> 10.0 | CRITICAL\n  <br />\n  Visit the link for more details, such as CVSS details, affected products, timeline, and more...",
+    "pub_date": "2026-11-28T23:16:57+00:00",
+    "cve_ids": [
+      "CVE-2026-138091"
+    ],
+    "cvss": 10.0,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 10.0,
+      "description": "A vulnerability was identified in Tenda AC10U 15.03.06.48. This affects the function TendaTelnet of the file /goform/telnet of the component Web UI. The manipulation leads to missing authentication. The attack is possible to be carried out remotely. The exploit is publicly available and might be use",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138091 - Tenda AC10U Web UI telnet TendaT",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "11b85942e67fe34ddbc5d951953a3920",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138090 - Tenda AC10U ATE Service httpd ate_ifconfig_set os command injection",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138090",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138090\n  <br />\n  <strong>Published :</strong> Nov. 28, 2026, 11:16 p.m. | 3 hours, 58 minutes ago\n  <br />\n  <strong>Description :</strong>A vulnerability was determined in Tenda AC10U 15.03.06.48. Affected by this issue is the function ate_ifconfig_set of the file /bin/httpd of the component ATE Service. Executing a manipulation can lead to os command injection. The attack can be executed remotely. The exploit has been publicly disclosed and may be utilized.\n  <br />\n  <strong>Severity:</strong> 10.0 | CRITICAL\n  <br />\n  Visit the link for more details, such as CVSS details, affected products, timeline, and more...",
+    "pub_date": "2026-11-28T23:16:57+00:00",
+    "cve_ids": [
+      "CVE-2026-138090"
+    ],
+    "cvss": 10.0,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 10.0,
+      "description": "A vulnerability was determined in Tenda AC10U 15.03.06.48. Affected by this issue is the function ate_ifconfig_set of the file /bin/httpd of the component ATE Service. Executing a manipulation can lead to os command injection. The attack can be executed remotely. The exploit has been publicly disclo",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138090 - Tenda AC10U ATE Service httpd at",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "de8c4055d7b0584ea7f2cbb7e128ee63",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138089 - Youzan ZanProxy Forwarding Rule Redirect rule.ts processRedirect path traversal",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138089",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138089\n  <br />\n  <strong>Published :</strong> Nov. 28, 2026, 11:16 p.m. | 3 hours, 58 minutes ago\n  <br />\n  <strong>Description :</strong>A vulnerability was found in Youzan ZanProxy up to 5.1.0. Affected by this vulnerability is the function processRedirect of the file src/core/proxy/middleware/rule.ts of the component Forwarding Rule Redirect. Performing a manipulation of the argument Target results in path traversal. Remote exploitation of the attack is possible. The exploit has been made public and could be used. The project was informed of the problem early through an issue report but has not responded yet.\n  <br />\n  <strong>Severity:</strong> 5.5 | MEDIUM\n  <br />\n  Visit the link for more details, such as CVSS details, affected products, timeline",
+    "pub_date": "2026-11-28T23:16:57+00:00",
+    "cve_ids": [
+      "CVE-2026-138089"
+    ],
+    "cvss": 5.3,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 5.3,
+      "description": "A vulnerability was found in Youzan ZanProxy up to 5.1.0. Affected by this vulnerability is the function processRedirect of the file src/core/proxy/middleware/rule.ts of the component Forwarding Rule Redirect. Performing a manipulation of the argument Target results in path traversal. Remote exploit",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138089 - Youzan ZanProxy Forwarding Rule ",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "de21950b966298f48dffdbaf4a4eccaf",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138088 - SchneeHertz exhentai-manga-manager LAN Browsing Service index.js mangaToLANraragiArchive missing authentication",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138088",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138088\n  <br />\n  <strong>Published :</strong> Nov. 28, 2026, 11:16 p.m. | 3 hours, 58 minutes ago\n  <br />\n  <strong>Description :</strong>A vulnerability has been found in SchneeHertz exhentai-manga-manager up to 1.6.16. Affected is the function mangaToLANraragiArchive of the file index.js of the component LAN Browsing Service. Such manipulation leads to missing authentication. The attack may be launched remotely. The exploit has been disclosed to the public and may be used. The reported GitHub issue was closed with the reason \"completed\". However, it was not possible to determine the PR or commit which could have fixed this issue.\n  <br />\n  <strong>Severity:</strong> 5.5 | MEDIUM\n  <br />\n  Visit the link for more details, such as CVSS details, affecte",
+    "pub_date": "2026-11-28T23:16:56+00:00",
+    "cve_ids": [
+      "CVE-2026-138088"
+    ],
+    "cvss": 5.3,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 5.3,
+      "description": "A vulnerability has been found in SchneeHertz exhentai-manga-manager up to 1.6.16. Affected is the function mangaToLANraragiArchive of the file index.js of the component LAN Browsing Service. Such manipulation leads to missing authentication. The attack may be launched remotely. The exploit has been",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138088 - SchneeHertz exhentai-manga-manag",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "447d0bcd49cb022675d42d2b7756ce88",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138087 - linhaojun857 aurora JWT Token Service application-prod.yml generalKey hard-coded key",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138087",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138087\n  <br />\n  <strong>Published :</strong> Nov. 28, 2026, 10:16 p.m. | 4 hours, 58 minutes ago\n  <br />\n  <strong>Description :</strong>A flaw has been found in linhaojun857 aurora up to 07e9524caacf6ceb021f3408e73f900f230d05f2. This impacts the function generalKey of the file aurora-springboot/src/main/resources/application-prod.yml of the component JWT Token Service. This manipulation of the argument secret causes use of hard-coded cryptographic key\n . The attack may be initiated remotely. The exploit has been published and may be used. This product uses a rolling release model to deliver continuous updates. As a result, specific version information for affected or updated releases is not available. The project was informed of the problem early throu",
+    "pub_date": "2026-11-28T22:16:52+00:00",
+    "cve_ids": [
+      "CVE-2026-138087"
+    ],
+    "cvss": 7.3,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 7.3,
+      "description": "A flaw has been found in linhaojun857 aurora up to 07e9524caacf6ceb021f3408e73f900f230d05f2. This impacts the function generalKey of the file aurora-springboot/src/main/resources/application-prod.yml of the component JWT Token Service. This manipulation of the argument secret causes use of hard-code",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138087 - linhaojun857 aurora JWT Token Se",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "ac31cb358b410fa1fc05881f2efb4b36",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138086 - wonderunit storyboarder app.js MobileServer missing authentication",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138086",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138086\n  <br />\n  <strong>Published :</strong> Nov. 28, 2026, 10:16 p.m. | 4 hours, 58 minutes ago\n  <br />\n  <strong>Description :</strong>A security vulnerability has been detected in wonderunit storyboarder 3.0.0. The impacted element is the function MobileServer of the file src/js/express-app/app.js. The manipulation leads to missing authentication. The attack can be initiated remotely. The exploit has been disclosed publicly and may be used. The project was informed of the problem early through an issue report but has not responded yet.\n  <br />\n  <strong>Severity:</strong> 6.5 | MEDIUM\n  <br />\n  Visit the link for more details, such as CVSS details, affected products, timeline, and more...",
+    "pub_date": "2026-11-28T22:16:51+00:00",
+    "cve_ids": [
+      "CVE-2026-138086"
+    ],
+    "cvss": 6.5,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 6.5,
+      "description": "A security vulnerability has been detected in wonderunit storyboarder 3.0.0. The impacted element is the function MobileServer of the file src/js/express-app/app.js. The manipulation leads to missing authentication. The attack can be initiated remotely. The exploit has been disclosed publicly and ma",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138086 - wonderunit storyboarder app.js M",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "42529adc8467c46ae095c4a06d9d8012",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138085 - ThingsBoard Report Service DashboardReportController.java downloadTestReport authorization",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138085",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138085\n  <br />\n  <strong>Published :</strong> Nov. 28, 2026, 9:17 p.m. | 5 hours, 58 minutes ago\n  <br />\n  <strong>Description :</strong>A weakness has been identified in ThingsBoard up to 4.2.2.7/4.3.1.7/4.4.0. The affected element is the function downloadTestReport of the file application/src/main/java/org/thingsboard/server/controller/DashboardReportController.java of the component Report Service. Executing a manipulation of the argument userId can lead to authorization bypass. It is possible to launch the attack remotely. The exploit has been made available to the public and could be used for attacks. Upgrading to version 4.2.2.8, 4.3.1.8 and 4.4.1 is sufficient to fix this issue. This patch is called 6d972420afead072ba094963592c02ca40b9445c. The aff",
+    "pub_date": "2026-11-28T21:17:07+00:00",
+    "cve_ids": [
+      "CVE-2026-138085"
+    ],
+    "cvss": 6.3,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 6.3,
+      "description": "A weakness has been identified in ThingsBoard up to 4.2.2.7/4.3.1.7/4.4.0. The affected element is the function downloadTestReport of the file application/src/main/java/org/thingsboard/server/controller/DashboardReportController.java of the component Report Service. Executing a manipulation of the a",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138085 - ThingsBoard Report Service Dashb",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "8b01bdae4da7435339e60e6e4ff97cfa",
+    "source": "CVEfeed.io",
+    "title": "CVE-2026-138084 - DefaultFuction Sales and Inventory Management System Project In PHP emp_edit.php sql injection",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138084",
+    "summary": "<strong>CVE ID :</strong>CVE-2026-138084\n  <br />\n  <strong>Published :</strong> Nov. 28, 2026, 9:17 p.m. | 5 hours, 58 minutes ago\n  <br />\n  <strong>Description :</strong>A security flaw has been discovered in DefaultFuction Sales and Inventory Management System Project In PHP 1.0. Impacted is an unknown function of the file /pages/emp_edit.php. Performing a manipulation of the argument ID results in sql injection. It is possible to initiate the attack remotely. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.\n  <br />\n  <strong>Severity:</strong> 6.5 | MEDIUM\n  <br />\n  Visit the link for more details, such as CVSS details, affected products, timeline, and more...",
+    "pub_date": "2026-11-28T21:17:06+00:00",
+    "cve_ids": [
+      "CVE-2026-138084"
+    ],
+    "cvss": 6.3,
+    "kev": false,
+    "nvd_data": {
+      "cvss": 6.3,
+      "description": "A security flaw has been discovered in DefaultFuction Sales and Inventory Management System Project In PHP 1.0. Impacted is an unknown function of the file /pages/emp_edit.php. Performing a manipulation of the argument ID results in sql injection. It is possible to initiate the attack remotely. The ",
+      "affected": []
+    },
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CVE-2026-138084 - DefaultFuction Sales and Invento",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "8e663ed87d617748a9cd9e6d7273ec90",
+    "source": "BleepingComputer",
+    "title": "College Board confirms data breach after unauthorized password changes",
+    "link": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+    "summary": "College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems. [...]",
+    "pub_date": "2026-11-28T17:45:59+00:00",
+    "cve_ids": [],
+    "cvss": null,
+    "kev": false,
+    "nvd_data": null,
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "College Board confirms data breach after unauthori",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "21c7603cc0aa014831d4f9629e36c8be",
+    "source": "BleepingComputer",
+    "title": "Q-Dir and DesktopOK Windows utilities compromised to push Python RAT",
+    "link": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
+    "summary": "Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware. [...]",
+    "pub_date": "2026-11-28T15:32:49+00:00",
+    "cve_ids": [],
+    "cvss": null,
+    "kev": false,
+    "nvd_data": null,
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "Q-Dir and DesktopOK Windows utilities compromised ",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "2642cf4872460bb7aa254f491166656a",
+    "source": "The Hacker News",
+    "title": "pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts",
+    "link": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html",
+    "summary": "Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts.\n\n\"A cyber attack targeting pCloud Pass occurred, which was promptly contained by the pCloud team,\" the Swiss company said in response to a number of posts on Reddit. \"Unfortunately, a small number of pCloud Pass user email",
+    "pub_date": "2026-11-28T08:08:11+00:00",
+    "cve_ids": [],
+    "cvss": null,
+    "kev": false,
+    "nvd_data": null,
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "pCloud Password Manager Hit by Cyber Attack Involv",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "02fe26a8cd70c128df792861ca0a74e6",
+    "source": "Security Affairs",
+    "title": "U.S. CISA adds Drupal Core and GeoServer flaws to its Known Exploited Vulnerabilities catalog",
+    "link": "https://securityaffairs.com/204185/hacking/u-s-cisa-adds-drupal-core-and-geoserver-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
+    "summary": "U.S. Cybersecurity and Infrastructure Security Agency (CISA) adds Drupal Core and GeoServer flaws to its Known Exploited Vulnerabilities catalog. The U.S. Cybersecurity and Infrastructure Security Agency (CISA) added the following HPE, Danfoss, Mitel MiCollab, and Vates Xen Orchestra flaws to its Known Exploited Vulnerabilities (KEV) catalog. The first flaw added to the catalog, tracked as CVE-2026-120705 (CVSS [&#8230;]",
+    "pub_date": "2026-11-28T18:44:38+00:00",
+    "cve_ids": [
+      "CVE-2026-120705"
+    ],
+    "cvss": null,
+    "kev": false,
+    "nvd_data": null,
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "U.S. CISA adds Drupal Core and GeoServer flaws to ",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "c1939f82255bcc46ed77b5f3c4769c23",
+    "source": "Security Affairs",
+    "title": "Booba Ransomware Attack on Water Plant Reveals Monitoring Blind Spot",
+    "link": "https://securityaffairs.com/204166/cyber-crime/booba-ransomware-attack-on-water-plant-reveals-monitoring-blind-spot.html",
+    "summary": "Booba ransomware spread from a US water plant to local government systems, exposing a critical security gap between two networks. Booba ransomware hit an East Coast water treatment plant in November, then reached the network of the local government overseeing it. ThreatDown, which reported the incident, found no evidence that it disrupted water operations. The [&#8230;]",
+    "pub_date": "2026-11-28T10:51:27+00:00",
+    "cve_ids": [],
+    "cvss": null,
+    "kev": false,
+    "nvd_data": null,
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "Booba Ransomware Attack on Water Plant Reveals Mon",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "3f2541357bab649e757c9ef2b6b8dcd0",
+    "source": "CrowdStrike",
+    "title": "CrowdStrike Accelerates the Shift to the Agentic SOC",
+    "link": "https://www.crowdstrike.com/en-us/blog/crowdstrike-named-leader-2026-gartner-mq-isoc/",
+    "summary": "",
+    "pub_date": null,
+    "cve_ids": [],
+    "cvss": null,
+    "kev": false,
+    "nvd_data": null,
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CrowdStrike Accelerates the Shift to the Agentic S",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "1aec027bb6ce3422490b6f337b224188",
+    "source": "CrowdStrike",
+    "title": "Securing Employees&rsquo; AI Use Requires a Unified Architecture",
+    "link": "https://www.crowdstrike.com/en-us/blog/securing-employees-ai-use-requires-unified-architecture/",
+    "summary": "",
+    "pub_date": null,
+    "cve_ids": [],
+    "cvss": null,
+    "kev": false,
+    "nvd_data": null,
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "Securing Employees&rsquo; AI Use Requires a Unifie",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "1c8dc9e6d492cd4b2ca028e520d908b3",
+    "source": "CrowdStrike",
+    "title": "Reprioritizing Automated Leads with CrowdStrike Signal",
+    "link": "https://www.crowdstrike.com/en-us/blog/reprioritizing-automated-leads-crowdstrike-signal/",
+    "summary": "",
+    "pub_date": null,
+    "cve_ids": [],
+    "cvss": null,
+    "kev": false,
+    "nvd_data": null,
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "Reprioritizing Automated Leads with CrowdStrike Si",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "10c5edc52ac45eef419619ff4915ec71",
+    "source": "CrowdStrike",
+    "title": "Java4Shell (CVE-2026-114938): CrowdStrike Detects Exposure and Post-Exploitation Activity",
+    "link": "https://www.crowdstrike.com/en-us/blog/crowdstrike-helps-protect-against-java4shell-cve-2026-114938/",
+    "summary": "",
+    "pub_date": null,
+    "cve_ids": [
+      "CVE-2026-114938"
+    ],
+    "cvss": null,
+    "kev": false,
+    "nvd_data": null,
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "Java4Shell (CVE-2026-114938): CrowdStrike Detects ",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "c7ff4641e98433755df5c71122a82d1e",
+    "source": "CrowdStrike",
+    "title": "NGINX2Root: Identify and Protect with the CrowdStrike Falcon Platform",
+    "link": "https://www.crowdstrike.com/en-us/blog/crowdstrike-helps-protect-against-nginx2root-cve-2026-123007/",
+    "summary": "",
+    "pub_date": null,
+    "cve_ids": [],
+    "cvss": null,
+    "kev": false,
+    "nvd_data": null,
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "NGINX2Root: Identify and Protect with the CrowdStr",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "91ecd64b4f0bfab973e2fbf16bee7a32",
+    "source": "CrowdStrike",
+    "title": "CrowdStrike Is Building the Engine of the Agentic SOC with Falcon Next-Gen SIEM",
+    "link": "https://www.crowdstrike.com/en-us/blog/crowdstrike-named-leader-2026-gartner-mq-siem/",
+    "summary": "",
+    "pub_date": null,
+    "cve_ids": [],
+    "cvss": null,
+    "kev": false,
+    "nvd_data": null,
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CrowdStrike Is Building the Engine of the Agentic ",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "cfda3dd76af844624ce481d8402ed0db",
+    "source": "CrowdStrike",
+    "title": "CrowdStrike Brings the Human Advantage to AI Detection and Response",
+    "link": "https://www.crowdstrike.com/en-us/blog/crowdstrike-brings-human-advantage-aidr/",
+    "summary": "",
+    "pub_date": null,
+    "cve_ids": [],
+    "cvss": null,
+    "kev": false,
+    "nvd_data": null,
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CrowdStrike Brings the Human Advantage to AI Detec",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "f70aec758943d4c5a98aa4a1d4e9c58e",
+    "source": "CrowdStrike",
+    "title": "Hidden in the Weights: Supply Chain Risk from Backdoored LoRA Models",
+    "link": "https://www.crowdstrike.com/en-us/blog/supply-chain-risk-from-backdoored-lora-models/",
+    "summary": "",
+    "pub_date": null,
+    "cve_ids": [],
+    "cvss": null,
+    "kev": false,
+    "nvd_data": null,
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "Hidden in the Weights: Supply Chain Risk from Back",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "28fd487a3976f18adcd81e3edd827a4d",
+    "source": "CrowdStrike",
+    "title": "Inside Falcon AI Gateway: One Control Point for AI Traffic",
+    "link": "https://www.crowdstrike.com/en-us/blog/falcon-ai-gateway-one-control-point-for-ai-traffic/",
+    "summary": "",
+    "pub_date": null,
+    "cve_ids": [],
+    "cvss": null,
+    "kev": false,
+    "nvd_data": null,
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "Inside Falcon AI Gateway: One Control Point for AI",
+    "action_required": false,
+    "action_type": "none"
+  },
+  {
+    "uid": "2bd3a407ad3c1ae555b281a585e4697c",
+    "source": "CrowdStrike",
+    "title": "CrowdStrike Named a Leader in the 2026 IDC MarketScape for Worldwide Augmented Identity Security Solutions",
+    "link": "https://www.crowdstrike.com/en-us/blog/crowdstrike-named-leader-2026-idc-marketscape-worldwide-augmented-identity-security-solutions/",
+    "summary": "",
+    "pub_date": null,
+    "cve_ids": [],
+    "cvss": null,
+    "kev": false,
+    "nvd_data": null,
+    "relevance": "low",
+    "category": "other",
+    "summary_ko": "CrowdStrike Named a Leader in the 2026 IDC MarketS",
+    "action_required": false,
+    "action_type": "none"
+  }
+]
