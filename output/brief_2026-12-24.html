@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>보안 브리핑 — 2026.12.24</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg:         #0d1117;
+    --bg2:        #161b22;
+    --bg3:        #21262d;
+    --border:     #30363d;
+    --text:       #e6edf3;
+    --text2:      #8b949e;
+    --text3:      #6e7681;
+    --red:        #f85149;
+    --red-dim:    #3d1f1f;
+    --orange:     #e3b341;
+    --orange-dim: #3d2f0d;
+    --blue:       #58a6ff;
+    --blue-dim:   #0d2140;
+    --green:      #3fb950;
+    --green-dim:  #122920;
+    --purple:     #bc8cff;
+    --purple-dim: #1f1340;
+    --accent:     #1f6feb;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'IBM Plex Sans KR', sans-serif;
+    background: var(--bg); color: var(--text);
+    font-size: 14px; line-height: 1.6; min-height: 100vh;
+  }
+
+  .site-header {
+    background: var(--bg2); border-bottom: 1px solid var(--border);
+    padding: 24px 32px; display: flex; align-items: center;
+    justify-content: space-between; position: sticky; top: 0; z-index: 100;
+  }
+  .header-left  { display: flex; align-items: center; gap: 14px; }
+  .logo-mark {
+    width: 36px; height: 36px; background: var(--accent); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 14px; color: #fff;
+  }
+  .header-title { font-size: 16px; font-weight: 600; letter-spacing: -0.3px; }
+  .header-date  { font-size: 12px; color: var(--text2); font-family: 'IBM Plex Mono', monospace; }
+
+  .stats-bar {
+    background: var(--bg2); border-bottom: 1px solid var(--border);
+    padding: 16px 32px; display: flex; gap: 32px; align-items: center; overflow-x: auto;
+  }
+  .stats-group   { display: flex; gap: 24px; align-items: center; }
+  .stats-divider { width: 1px; height: 32px; background: var(--border); flex-shrink: 0; }
+  .big-stat      { display: flex; flex-direction: column; align-items: center; }
+  .big-stat .num { font-family: 'IBM Plex Mono', monospace; font-size: 24px; font-weight: 500; line-height: 1; }
+  .big-stat .label { font-size: 11px; color: var(--text2); margin-top: 3px; }
+  .num-red    { color: var(--red); }
+  .num-orange { color: var(--orange); }
+  .num-blue   { color: var(--blue); }
+  .num-purple { color: var(--purple); }
+  .num-white  { color: var(--text); }
+  .stat-item  { display: flex; flex-direction: column; align-items: center; }
+  .stat-num   { font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 500; color: var(--text); }
+  .stat-label { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  .main { padding: 32px; max-width: 1400px; margin: 0 auto; }
+
+  .brief-section { margin-bottom: 40px; }
+  .section-title {
+    font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px;
+    margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .section-icon { font-size: 16px; }
+  .count-badge {
+    margin-left: auto; font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px; font-weight: 500;
+    background: var(--bg3); color: var(--text2); padding: 2px 8px; border-radius: 10px;
+  }
+
+  .items-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 12px;
+  }
+
+  .item-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 8px;
+    padding: 14px 16px; transition: border-color .15s, transform .15s;
+    border-left: 3px solid transparent;
+  }
+  .item-card:hover { transform: translateY(-1px); border-color: var(--accent); }
+  .rel-high   { border-left-color: var(--red); }
+  .rel-medium { border-left-color: var(--orange); }
+  .rel-low    { border-left-color: var(--border); }
+
+  .item-header { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; align-items: center; }
+
+  .rel-badge {
+    font-size: 10px; font-weight: 600; letter-spacing: .5px;
+    padding: 2px 7px; border-radius: 4px; text-transform: uppercase;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .rel-high   .rel-badge { background: var(--red-dim);    color: var(--red); }
+  .rel-medium .rel-badge { background: var(--orange-dim); color: var(--orange); }
+  .rel-low    .rel-badge { background: var(--bg3);        color: var(--text3); }
+
+  .cat-badge    { font-size: 10px; padding: 2px 7px; border-radius: 4px; background: var(--blue-dim);   color: var(--blue); }
+  .kev-badge    { font-size: 10px; padding: 2px 7px; border-radius: 4px; background: #3d1a00;           color: #ff6b35; font-weight: 700; }
+  .action-badge { font-size: 10px; padding: 2px 7px; border-radius: 4px; background: #2d1f0d;           color: var(--orange); font-weight: 600; }
+  .cvss-badge   { font-size: 10px; font-family: 'IBM Plex Mono', monospace; padding: 2px 7px; border-radius: 4px; background: var(--bg3); }
+
+  .item-title { font-size: 13px; font-weight: 500; margin-bottom: 6px; line-height: 1.45; }
+  .item-title a { color: var(--text); text-decoration: none; }
+  .item-title a:hover { color: var(--blue); }
+  .item-summary { font-size: 12px; color: var(--text2); line-height: 1.5; margin-bottom: 6px; }
+
+  .affected-row { font-size: 11px; color: var(--text3); margin-bottom: 6px; }
+  .affected-tag {
+    display: inline-block; font-size: 10px; font-family: 'IBM Plex Mono', monospace;
+    padding: 1px 5px; border-radius: 3px;
+    background: var(--purple-dim); color: var(--purple); margin-right: 3px;
+  }
+
+  .item-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .source-tag, .date-tag { font-size: 11px; color: var(--text3); font-family: 'IBM Plex Mono', monospace; }
+  .cve-tag {
+    font-size: 10px; font-family: 'IBM Plex Mono', monospace;
+    padding: 1px 6px; border-radius: 3px;
+    background: var(--green-dim); color: var(--green); text-decoration: none;
+  }
+  .cve-tag:hover { background: var(--green); color: #000; }
+
+  .empty-note {
+    padding: 32px; text-align: center; color: var(--text3); font-size: 13px;
+    border: 1px dashed var(--border); border-radius: 8px;
+  }
+
+  .site-footer {
+    margin-top: 40px; padding: 24px 32px; border-top: 1px solid var(--border);
+    color: var(--text3); font-size: 11px; font-family: 'IBM Plex Mono', monospace;
+    display: flex; justify-content: space-between;
+  }
+
+  @media (max-width: 768px) {
+    .stats-bar, .site-header { padding: 14px 16px; }
+    .main { padding: 16px; }
+    .items-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-left">
+    <div class="logo-mark">SB</div>
+    <div>
+      <div class="header-title">Security Briefing</div>
+      <div class="header-date">2026년 12월 24일 11:57 KST</div>
+    </div>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stats-group">
+    <div class="big-stat"><span class="num num-white">94</span><span class="label">총 수집</span></div>
+    <div class="big-stat"><span class="num num-red">0</span><span class="label">긴급</span></div>
+    <div class="big-stat"><span class="num num-orange">0</span><span class="label">모니터링</span></div>
+    <div class="big-stat"><span class="num num-blue">0</span><span class="label">조치 필요</span></div>
+    <div class="big-stat"><span class="num num-purple">0</span><span class="label">KEV 등재</span></div>
+  </div>
+  <div class="stats-divider"></div>
+  <div class="stats-group"><div class="stat-item"><span class="stat-num">94</span><span class="stat-label">기타</span></div></div>
+</div>
+
+<main class="main">
+  <section class="brief-section"><p class="empty-note">긴급 항목 없음</p></section>
+  <section class="brief-section"><p class="empty-note">모니터링 항목 없음</p></section>
+  
+      <section class="brief-section section-low">
+        <h2 class="section-title"><span class="section-icon">⚪</span>참고 <span class="count-badge">94</span></h2>
+        <div class="items-grid">
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-83604" target="_blank" rel="noopener">CVE-2026-83604 - SNClient has local configuration injection via predictable HTTP include cache file</a>
+          </div>
+          <div class="item-summary">CVE-2026-83604 - SNClient has local configuration </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-83604" target="_blank">CVE-2026-83604</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-159197" target="_blank" rel="noopener">CVE-2026-159197 - Forgejo SSH Authentication Bypass Vulnerability</a>
+          </div>
+          <div class="item-summary">CVE-2026-159197 - Forgejo SSH Authentication Bypas</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-159197" target="_blank">CVE-2026-159197</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-159196" target="_blank" rel="noopener">CVE-2026-159196 - Forgejo Information Disclosure Vulnerability</a>
+          </div>
+          <div class="item-summary">CVE-2026-159196 - Forgejo Information Disclosure V</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-159196" target="_blank">CVE-2026-159196</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-159195" target="_blank" rel="noopener">CVE-2026-159195 - Orgejo Symlink Attack Vulnerability</a>
+          </div>
+          <div class="item-summary">CVE-2026-159195 - Orgejo Symlink Attack Vulnerabil</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-159195" target="_blank">CVE-2026-159195</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-159194" target="_blank" rel="noopener">CVE-2026-159194 - Forgejo Workflow Execution Vulnerability</a>
+          </div>
+          <div class="item-summary">CVE-2026-159194 - Forgejo Workflow Execution Vulne</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-159194" target="_blank">CVE-2026-159194</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-158693" target="_blank" rel="noopener">CVE-2026-158693 - URI::Template versions from 0.14_01 before 0.25 for Perl allow checks on template values to be bypassed via NFKC normalization before percent-encoding</a>
+          </div>
+          <div class="item-summary">CVE-2026-158693 - URI::Template versions from 0.14</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-158693" target="_blank">CVE-2026-158693</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-154795" target="_blank" rel="noopener">CVE-2026-154795 - Open WebUI: Revoked users keep receiving knowledge base file records via an open pending-files stream</a>
+          </div>
+          <div class="item-summary">CVE-2026-154795 - Open WebUI: Revoked users keep r</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-154795" target="_blank">CVE-2026-154795</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-154793" target="_blank" rel="noopener">CVE-2026-154793 - Open WebUI: Users with model-creation permission can break everyone's model list via a nested chat variable</a>
+          </div>
+          <div class="item-summary">CVE-2026-154793 - Open WebUI: Users with model-cre</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-154793" target="_blank">CVE-2026-154793</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-154792" target="_blank" rel="noopener">CVE-2026-154792 - Open WebUI: Revoked users keep getting channel messages and note edits via a connection joined with their token</a>
+          </div>
+          <div class="item-summary">CVE-2026-154792 - Open WebUI: Revoked users keep g</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-154792" target="_blank">CVE-2026-154792</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-154791" target="_blank" rel="noopener">CVE-2026-154791 - Open WebUI: Revoked users keep receiving channel messages and live note edits via an open connection</a>
+          </div>
+          <div class="item-summary">CVE-2026-154791 - Open WebUI: Revoked users keep r</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-154791" target="_blank">CVE-2026-154791</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-154790" target="_blank" rel="noopener">CVE-2026-154790 - Open WebUI: Users with webhook permission can stall the whole instance via notification target URLs</a>
+          </div>
+          <div class="item-summary">CVE-2026-154790 - Open WebUI: Users with webhook p</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-154790" target="_blank">CVE-2026-154790</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-154789" target="_blank" rel="noopener">CVE-2026-154789 - Open WebUI: Any authenticated user can freeze the instance via wildcards in the custom SQLite LIKE function</a>
+          </div>
+          <div class="item-summary">CVE-2026-154789 - Open WebUI: Any authenticated us</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-154789" target="_blank">CVE-2026-154789</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-154788" target="_blank" rel="noopener">CVE-2026-154788 - Open WebUI: Group permissions and settings readable by non-members via the group share filter</a>
+          </div>
+          <div class="item-summary">CVE-2026-154788 - Open WebUI: Group permissions an</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-154788" target="_blank">CVE-2026-154788</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-154787" target="_blank" rel="noopener">CVE-2026-154787 - Former email address of a renamed user signs in to that user's session via stale SCIM login records</a>
+          </div>
+          <div class="item-summary">CVE-2026-154787 - Former email address of a rename</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-154787" target="_blank">CVE-2026-154787</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-154786" target="_blank" rel="noopener">CVE-2026-154786 - Open WebUI: Previewed pages can reach the terminal server API via parent segments in the browser preview path</a>
+          </div>
+          <div class="item-summary">CVE-2026-154786 - Open WebUI: Previewed pages can </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-154786" target="_blank">CVE-2026-154786</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-154784" target="_blank" rel="noopener">CVE-2026-154784 - Open WebUI: Any verified user can inject HTML and CSS into another user's page via calendar event titles</a>
+          </div>
+          <div class="item-summary">CVE-2026-154784 - Open WebUI: Any verified user ca</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-154784" target="_blank">CVE-2026-154784</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-154783" target="_blank" rel="noopener">CVE-2026-154783 - Open WebUI: Authenticated users can exhaust server memory via a ZIP-based document renamed to .xls</a>
+          </div>
+          <div class="item-summary">CVE-2026-154783 - Open WebUI: Authenticated users </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-154783" target="_blank">CVE-2026-154783</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-154782" target="_blank" rel="noopener">CVE-2026-154782 - Open WebUI: A note collaborator can read the owner's private files via file IDs attached to the shared note</a>
+          </div>
+          <div class="item-summary">CVE-2026-154782 - Open WebUI: A note collaborator </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-154782" target="_blank">CVE-2026-154782</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-154781" target="_blank" rel="noopener">CVE-2026-154781 - Open WebUI: Users denied the Notes feature can still read and edit shared notes via live collaboration</a>
+          </div>
+          <div class="item-summary">CVE-2026-154781 - Open WebUI: Users denied the Not</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-154781" target="_blank">CVE-2026-154781</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-154780" target="_blank" rel="noopener">CVE-2026-154780 - Open WebUI: Users with prompt or skill authoring permission can stall the instance via a version history diff</a>
+          </div>
+          <div class="item-summary">CVE-2026-154780 - Open WebUI: Users with prompt or</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-154780" target="_blank">CVE-2026-154780</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-154779" target="_blank" rel="noopener">CVE-2026-154779 - Open WebUI: Any authenticated user can freeze the instance via regex backtracking on a stored chat message</a>
+          </div>
+          <div class="item-summary">CVE-2026-154779 - Open WebUI: Any authenticated us</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-154779" target="_blank">CVE-2026-154779</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-149924" target="_blank" rel="noopener">CVE-2026-149924 - HTTP::Promise versions before 0.8.0 for Perl free the headers of a request still in use when cloning it to follow a redirect</a>
+          </div>
+          <div class="item-summary">CVE-2026-149924 - HTTP::Promise versions before 0.</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-149924" target="_blank">CVE-2026-149924</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-149380" target="_blank" rel="noopener">CVE-2026-149380 - JSON::Schema::Validate versions before 0.9.3 for Perl accept non-ASCII digits in the ipv4 format and out-of-range octets in IPv6 addresses with an embedded IPv4 address</a>
+          </div>
+          <div class="item-summary">CVE-2026-149380 - JSON::Schema::Validate versions </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-149380" target="_blank">CVE-2026-149380</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-149379" target="_blank" rel="noopener">CVE-2026-149379 - JSON::Schema::Validate versions before 0.9.3 for Perl accept line breaks, comments and display names in values that pass the email format</a>
+          </div>
+          <div class="item-summary">CVE-2026-149379 - JSON::Schema::Validate versions </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-149379" target="_blank">CVE-2026-149379</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-149378" target="_blank" rel="noopener">CVE-2026-149378 - JSON::Schema::Validate versions before 0.9.3 for Perl allow JavaScript injection via uniqueKeys key names written unescaped into code generated by compile_js</a>
+          </div>
+          <div class="item-summary">CVE-2026-149378 - JSON::Schema::Validate versions </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-149378" target="_blank">CVE-2026-149378</a>
+            <span class="date-tag">2026-12-24</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/" target="_blank" rel="noopener">Casio says Yotpo breach exposed 1.35 million customer records</a>
+          </div>
+          <div class="item-summary">Casio says Yotpo breach exposed 1.35 million custo</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 BleepingComputer</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/" target="_blank" rel="noopener">Australian agencies pause online services over holidays to thwart hackers</a>
+          </div>
+          <div class="item-summary">Australian agencies pause online services over hol</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 BleepingComputer</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/" target="_blank" rel="noopener">W3C resets all account passwords after hackers breach its systems</a>
+          </div>
+          <div class="item-summary">W3C resets all account passwords after hackers bre</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 BleepingComputer</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/" target="_blank" rel="noopener">DigiCert, Barnes & Noble sites compromised to steal credit cards</a>
+          </div>
+          <div class="item-summary">DigiCert, Barnes & Noble sites compromised to stea</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 BleepingComputer</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/" target="_blank" rel="noopener">InfraTrust warns of exploited network device flaws, AI-powered attacks</a>
+          </div>
+          <div class="item-summary">InfraTrust warns of exploited network device flaws</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 BleepingComputer</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/" target="_blank" rel="noopener">Game marketplace itch.io discloses data breach affecting early users</a>
+          </div>
+          <div class="item-summary">Game marketplace itch.io discloses data breach aff</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 BleepingComputer</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/" target="_blank" rel="noopener">Financial services giant Voya discloses data breach affecting advisors</a>
+          </div>
+          <div class="item-summary">Financial services giant Voya discloses data breac</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 BleepingComputer</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">ServiceNow warns of AI Platform zero-day exploited in attacks</a>
+          </div>
+          <div class="item-summary">ServiceNow warns of AI Platform zero-day exploited</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 BleepingComputer</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/" target="_blank" rel="noopener">Man pleads guilty to laundering crypto stolen in $190 million heist</a>
+          </div>
+          <div class="item-summary">Man pleads guilty to laundering crypto stolen in $</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 BleepingComputer</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html" target="_blank" rel="noopener">Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner</a>
+          </div>
+          <div class="item-summary">Anthropic Says Open-Source Maintainers Patched 21,</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 The Hacker News</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html" target="_blank" rel="noopener">New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords</a>
+          </div>
+          <div class="item-summary">New WA Sync Malware Steals WhatsApp Web Sessions, </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 The Hacker News</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html" target="_blank" rel="noopener">Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords</a>
+          </div>
+          <div class="item-summary">Critical MongoDB Ops Manager Flaw Lets Unauthentic</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 The Hacker News</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-155101" target="_blank">CVE-2026-155101</a>
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://thehackernews.com/2026/12/grafana-patches-critical-sql.html" target="_blank" rel="noopener">Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code</a>
+          </div>
+          <div class="item-summary">Grafana Patches Critical SQL Expressions Flaw That</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 The Hacker News</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html" target="_blank" rel="noopener">Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware</a>
+          </div>
+          <div class="item-summary">Attacker Uses AI to Hijack Five Gaming and Softwar</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 The Hacker News</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html" target="_blank" rel="noopener">DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers</a>
+          </div>
+          <div class="item-summary">DNSSEC Flaw Let Attackers Trick Major DNS Resolver</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 The Hacker News</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html" target="_blank" rel="noopener">548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability</a>
+          </div>
+          <div class="item-summary">548 Linux Kernel CVEs Land in One Day, Led by 14-Y</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 The Hacker News</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html" target="_blank" rel="noopener">Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach</a>
+          </div>
+          <div class="item-summary">Redis Confirms Stolen Credentials Were Used to Gai</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 The Hacker News</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://thehackernews.com/2026/12/why-helpdesk-verification-has-to-work.html" target="_blank" rel="noopener">Why Helpdesk Verification Has to Work Both Ways</a>
+          </div>
+          <div class="item-summary">Why Helpdesk Verification Has to Work Both Ways</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 The Hacker News</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html" target="_blank" rel="noopener">Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets</a>
+          </div>
+          <div class="item-summary">Hackers Deploy DarkSword on News Sites to Steal iP</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 The Hacker News</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html" target="_blank" rel="noopener">Scylla Attacker Got Back In Using Stolen Credentials ScyllaDB Had Already Deleted From Jenkins</a>
+          </div>
+          <div class="item-summary">Scylla Attacker Got Back In Using Stolen Credentia</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 The Hacker News</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html" target="_blank" rel="noopener">WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats</a>
+          </div>
+          <div class="item-summary">WhatsApp Begins Rolling Out Hybrid Post-Quantum En</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 The Hacker News</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html" target="_blank" rel="noopener">Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created</a>
+          </div>
+          <div class="item-summary">Hackers Behind Ivanti Breach Signed In to Microsof</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 The Hacker News</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.securityweek.com/ai-assisted-campaign-targets-aerospace-and-defense-firms-in-us-europe/" target="_blank" rel="noopener">AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe</a>
+          </div>
+          <div class="item-summary">AI-Assisted Campaign Targets Aerospace and Defense</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 SecurityWeek</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/" target="_blank" rel="noopener">Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk</a>
+          </div>
+          <div class="item-summary">Vendor Breach Puts Up to 27.57 Million Sompo Recor</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 SecurityWeek</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/" target="_blank" rel="noopener">CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day</a>
+          </div>
+          <div class="item-summary">CISA Calls for Urgent Patching of ServiceNow Flaw </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 SecurityWeek</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/" target="_blank" rel="noopener">Voya Financial Discloses Data Breach Impacting Thousands</a>
+          </div>
+          <div class="item-summary">Voya Financial Discloses Data Breach Impacting Tho</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 SecurityWeek</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/" target="_blank" rel="noopener">Critical Trellix Vulnerabilities Linked to Zero-Day Attacks</a>
+          </div>
+          <div class="item-summary">Critical Trellix Vulnerabilities Linked to Zero-Da</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 SecurityWeek</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.cybersecuritydive.com/news/orlando-health-cyber-disrupting-phones-it/886731/" target="_blank" rel="noopener">Orlando Health reports cyber incident disrupting phones, IT systems</a>
+          </div>
+          <div class="item-summary">Orlando Health reports cyber incident disrupting p</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Cybersecurity Dive</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.helpnetsecurity.com/2026/12/23/shinyhunters-breachforums-suspects-charged/" target="_blank" rel="noopener">Alleged ShinyHunters members accused of hacking over 60 companies, founding BreachForums</a>
+          </div>
+          <div class="item-summary">Alleged ShinyHunters members accused of hacking ov</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Help Net Security</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.helpnetsecurity.com/2026/12/23/ivanti-cloud-itsm-ai-attack-stolen-credentials/" target="_blank" rel="noopener">AI-driven attack forces Ivanti to shut down its cloud ITSM platform</a>
+          </div>
+          <div class="item-summary">AI-driven attack forces Ivanti to shut down its cl</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Help Net Security</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.helpnetsecurity.com/2026/12/23/google-deepmind-oversight-agent/" target="_blank" rel="noopener">Google DeepMind adds security checks between AI agents and their actions</a>
+          </div>
+          <div class="item-summary">Google DeepMind adds security checks between AI ag</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Help Net Security</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.helpnetsecurity.com/2026/12/23/sola-security-defending-against-agentic-cyberattacks/" target="_blank" rel="noopener">Defending against agentic attacks without replacing your security stack</a>
+          </div>
+          <div class="item-summary">Defending against agentic attacks without replacin</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Help Net Security</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.helpnetsecurity.com/2026/12/23/chris-newton-smith-io-unapproved-ai-tools/" target="_blank" rel="noopener">Someone pasted confidential data into a chatbot? Here’s what to ask first</a>
+          </div>
+          <div class="item-summary">Someone pasted confidential data into a chatbot? H</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Help Net Security</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.helpnetsecurity.com/2026/12/23/ghosts-free-npc-framework/" target="_blank" rel="noopener">GHOSTS: Free user simulation framework for cyber training and exercise</a>
+          </div>
+          <div class="item-summary">GHOSTS: Free user simulation framework for cyber t</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Help Net Security</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.helpnetsecurity.com/2026/12/23/securing-enterprise-ai-video/" target="_blank" rel="noopener">A 90-day plan for securing enterprise AI</a>
+          </div>
+          <div class="item-summary">A 90-day plan for securing enterprise AI</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Help Net Security</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.helpnetsecurity.com/2026/12/23/gravitee-report-ai-agent-security-incidents-accountability/" target="_blank" rel="noopener">Blame for AI agent misbehavior falls on vendors and staff almost equally</a>
+          </div>
+          <div class="item-summary">Blame for AI agent misbehavior falls on vendors an</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Help Net Security</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.helpnetsecurity.com/2026/12/23/data-backup-recovery/" target="_blank" rel="noopener">They had backups, but 54% got only part of their data back</a>
+          </div>
+          <div class="item-summary">They had backups, but 54% got only part of their d</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Help Net Security</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.darkreading.com/cyberattacks-data-breaches/carnegie-mellon-duke-ai-assisted-cyberattacks" target="_blank" rel="noopener">Carnegie Mellon, Duke Face AI-Assisted Cyberattacks</a>
+          </div>
+          <div class="item-summary">Carnegie Mellon, Duke Face AI-Assisted Cyberattack</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Dark Reading</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.darkreading.com/application-security/syncpress-campaign-wordpress-attackapalooza" target="_blank" rel="noopener">'SyncPress' Campaign Kicks Off WordPress Attackapalooza</a>
+          </div>
+          <div class="item-summary">'SyncPress' Campaign Kicks Off WordPress Attackapa</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Dark Reading</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.darkreading.com/events/virtual-event-know-your-attack-surface-getting-ahead-of-cyber-threats" target="_blank" rel="noopener">[VIRTUAL EVENT] Know Your Attack Surface: Getting Ahead of Cyber Threats</a>
+          </div>
+          <div class="item-summary">[VIRTUAL EVENT] Know Your Attack Surface: Getting </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Dark Reading</span>
+            
+            <span class="date-tag">2027-02-09</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cyberscoop.com/house-leaders-press-financial-industry-on-quantum-era-encryption/" target="_blank" rel="noopener">House leaders press financial industry on quantum-era encryption</a>
+          </div>
+          <div class="item-summary">House leaders press financial industry on quantum-</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CyberScoop</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cyberscoop.com/palo-alto-networks-to-acquire-terra-security-agentic-offensive-ai/" target="_blank" rel="noopener">Palo Alto Networks to buy offensive AI security startup Terra Security</a>
+          </div>
+          <div class="item-summary">Palo Alto Networks to buy offensive AI security st</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CyberScoop</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.schneier.com/blog/archives/2026/12/anthropics-offer-to-fund-biology-research.html" target="_blank" rel="noopener">Anthropic’s Offer to Fund Biology Research</a>
+          </div>
+          <div class="item-summary">Anthropic’s Offer to Fund Biology Research</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Schneier on Security</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.infosecurity-magazine.com/news/mott-botnet-android-phones-tv-boxes/" target="_blank" rel="noopener">MOTT Botnet Targets Exposed Android Devices in 83 Countries</a>
+          </div>
+          <div class="item-summary">MOTT Botnet Targets Exposed Android Devices in 83 </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Infosecurity Magazine</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.infosecurity-magazine.com/news/cisa-christmas-deadline-servicenow/" target="_blank" rel="noopener">CISA Sets Christmas Day Deadline For ServiceNow Zero-Day Fix</a>
+          </div>
+          <div class="item-summary">CISA Sets Christmas Day Deadline For ServiceNow Ze</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Infosecurity Magazine</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.infosecurity-magazine.com/news/ivanti-takes-itsm-service-offline/" target="_blank" rel="noopener">Ivanti Takes ITSM Service Offline After ARTEX Attack</a>
+          </div>
+          <div class="item-summary">Ivanti Takes ITSM Service Offline After ARTEX Atta</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Infosecurity Magazine</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.infosecurity-magazine.com/news/duke-university-cmu-restrict/" target="_blank" rel="noopener">Duke University and CMU Restrict Online Access After AI Attacks</a>
+          </div>
+          <div class="item-summary">Duke University and CMU Restrict Online Access Aft</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Infosecurity Magazine</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://securityaffairs.com/206287/ai/anthropic-says-its-oss-scanner-helped-fix-more-than-21000-vulnerabilities.html" target="_blank" rel="noopener">Anthropic Says Its OSS Scanner Helped Fix More Than 21,000 Vulnerabilities</a>
+          </div>
+          <div class="item-summary">Anthropic Says Its OSS Scanner Helped Fix More Tha</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Security Affairs</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://securityaffairs.com/206270/security/attackers-exploit-critical-trellix-hx-vulnerabilities-before-patches.html" target="_blank" rel="noopener">Attackers Exploit Critical Trellix HX Vulnerabilities Before Patches</a>
+          </div>
+          <div class="item-summary">Attackers Exploit Critical Trellix HX Vulnerabilit</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Security Affairs</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://securityaffairs.com/206239/cyber-crime/german-police-investigate-teen-who-ran-ai-powered-darknet-drug-market.html" target="_blank" rel="noopener">German Police Investigate Teen Who Ran AI-Powered darknet drug market</a>
+          </div>
+          <div class="item-summary">German Police Investigate Teen Who Ran AI-Powered </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Security Affairs</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://securityaffairs.com/206230/hacking/u-s-cisa-adds-servicenow-and-apple-flaws-to-its-known-exploited-vulnerabilities-catalog.html" target="_blank" rel="noopener">U.S. CISA adds ServiceNow and Apple flaws to its Known Exploited Vulnerabilities catalog</a>
+          </div>
+          <div class="item-summary">U.S. CISA adds ServiceNow and Apple flaws to its K</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Security Affairs</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-138442" target="_blank">CVE-2026-138442</a> <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-145459" target="_blank">CVE-2026-145459</a>
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://unit42.paloaltonetworks.com/2026-insights-wrapped/" target="_blank" rel="noopener">2026 Wrapped: Unit 42 Insights Edition</a>
+          </div>
+          <div class="item-summary">2026 Wrapped: Unit 42 Insights Edition</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Unit 42</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.crowdstrike.com/en-us/blog/artex-has-called-in-your-access-debt/" target="_blank" rel="noopener">ARTEX Has Called In Your Access Debt</a>
+          </div>
+          <div class="item-summary">ARTEX Has Called In Your Access Debt</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CrowdStrike</span>
+            
+            <span class="date-tag"></span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.crowdstrike.com/en-us/blog/investigate-ai-threats-falcon-guardian-crowdstrike-mcp/" target="_blank" rel="noopener">Investigate AI Threats with Falcon Guardian and CrowdStrike MCP</a>
+          </div>
+          <div class="item-summary">Investigate AI Threats with Falcon Guardian and Cr</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CrowdStrike</span>
+            
+            <span class="date-tag"></span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-cisa-logging-reference-architecture/" target="_blank" rel="noopener">CrowdStrike Capabilities Aligned to the CISA Logging Reference Architecture</a>
+          </div>
+          <div class="item-summary">CrowdStrike Capabilities Aligned to the CISA Loggi</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CrowdStrike</span>
+            
+            <span class="date-tag"></span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-falcon-platform-defends-against-nemesiis/" target="_blank" rel="noopener">How the Falcon Platform Defends Against CVE-2026-142748 (NemesIIS)</a>
+          </div>
+          <div class="item-summary">How the Falcon Platform Defends Against CVE-2026-1</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CrowdStrike</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748" target="_blank">CVE-2026-142748</a>
+            <span class="date-tag"></span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/" target="_blank" rel="noopener">New Details Emerge on VAPOR PANDA&rsquo;s Ongoing Global ARTEX Campaign</a>
+          </div>
+          <div class="item-summary">New Details Emerge on VAPOR PANDA&rsquo;s Ongoing </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CrowdStrike</span>
+            
+            <span class="date-tag"></span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-openclaw-research-exposes-llm-self-enforced-security-limitations/" target="_blank" rel="noopener">CrowdStrike&rsquo;s OpenClaw Research Exposes the Limits of LLM Self-Enforced Security</a>
+          </div>
+          <div class="item-summary">CrowdStrike&rsquo;s OpenClaw Research Exposes the </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CrowdStrike</span>
+            
+            <span class="date-tag"></span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-named-market-shaper-gartner-emerging-market-quadrant-ai-trism-services/" target="_blank" rel="noopener">CrowdStrike Named a Market Shaper in the Gartner&reg; Emerging Market Quadrant for AI TRiSM Services as of November 2026</a>
+          </div>
+          <div class="item-summary">CrowdStrike Named a Market Shaper in the Gartner&r</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CrowdStrike</span>
+            
+            <span class="date-tag"></span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.crowdstrike.com/en-us/blog/rise-of-artex-how-security-leaders-must-respond/" target="_blank" rel="noopener">The Rise of ARTEX: How Security Leaders Must Respond</a>
+          </div>
+          <div class="item-summary">The Rise of ARTEX: How Security Leaders Must Respo</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CrowdStrike</span>
+            
+            <span class="date-tag"></span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/" target="_blank" rel="noopener">CrowdStrike Responds to Mass Opportunistic Exploitation of CVE-2026-142748 (NemesIIS) Globally</a>
+          </div>
+          <div class="item-summary">CrowdStrike Responds to Mass Opportunistic Exploit</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CrowdStrike</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748" target="_blank">CVE-2026-142748</a>
+            <span class="date-tag"></span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-and-carnegie-mellon-cylab-autonomous-cyber-defense/" target="_blank" rel="noopener">CrowdStrike Partners with CMU's CyLab to Advance the Science of Autonomous Cyber Defense</a>
+          </div>
+          <div class="item-summary">CrowdStrike Partners with CMU's CyLab to Advance t</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CrowdStrike</span>
+            
+            <span class="date-tag"></span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/" target="_blank" rel="noopener">Cargo Hijack: Three-Pronged Attack on European Logistics</a>
+          </div>
+          <div class="item-summary">Cargo Hijack: Three-Pronged Attack on European Log</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Cyble</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.technologyreview.com/2026/12/23/1153980/crop-based-jet-fuel-saf/" target="_blank" rel="noopener">The problem with crop-based jet fuel</a>
+          </div>
+          <div class="item-summary">The problem with crop-based jet fuel</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 MIT Tech Review</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/" target="_blank" rel="noopener">See the data behind our investigation of deaths at the border</a>
+          </div>
+          <div class="item-summary">See the data behind our investigation of deaths at</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 MIT Tech Review</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/" target="_blank" rel="noopener">Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.</a>
+          </div>
+          <div class="item-summary">Federal surveillance video could reveal the truth </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 MIT Tech Review</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.technologyreview.com/2026/12/23/1154783/the-download-ai-existential-crisis-science-open-records/" target="_blank" rel="noopener">The Download: Science’s existential AI crisis and the right to know</a>
+          </div>
+          <div class="item-summary">The Download: Science’s existential AI crisis and </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 MIT Tech Review</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.technologyreview.com/2026/12/23/1151461/seiji-fujimoto-astrophysicist-reveal-very-first-stars/" target="_blank" rel="noopener">This astrophysicist’s techniques could reveal the very first stars</a>
+          </div>
+          <div class="item-summary">This astrophysicist’s techniques could reveal the </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 MIT Tech Review</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://securelist.com/a-dfir-look-on-the-verus-ethereum-cross-chain-incident/122509/" target="_blank" rel="noopener">The signed checkpoint that told two different stories: the Verus-Ethereum incident</a>
+          </div>
+          <div class="item-summary">The signed checkpoint that told two different stor</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Securelist (Kaspersky)</span>
+            
+            <span class="date-tag">2026-12-23</span>
+          </div>
+        </div></div>
+      </section>
+</main>
+
+<footer class="site-footer">
+  <span>Security Briefing · AI-augmented · RSS 52개 + NVD API + CISA KEV API</span>
+  <span>생성: 2026년 12월 24일 11:57 KST</span>
+</footer>
+
+</body>
+</html>
