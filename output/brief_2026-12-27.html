@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>보안 브리핑 — 2026.12.27</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg:         #0d1117;
+    --bg2:        #161b22;
+    --bg3:        #21262d;
+    --border:     #30363d;
+    --text:       #e6edf3;
+    --text2:      #8b949e;
+    --text3:      #6e7681;
+    --red:        #f85149;
+    --red-dim:    #3d1f1f;
+    --orange:     #e3b341;
+    --orange-dim: #3d2f0d;
+    --blue:       #58a6ff;
+    --blue-dim:   #0d2140;
+    --green:      #3fb950;
+    --green-dim:  #122920;
+    --purple:     #bc8cff;
+    --purple-dim: #1f1340;
+    --accent:     #1f6feb;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'IBM Plex Sans KR', sans-serif;
+    background: var(--bg); color: var(--text);
+    font-size: 14px; line-height: 1.6; min-height: 100vh;
+  }
+
+  .site-header {
+    background: var(--bg2); border-bottom: 1px solid var(--border);
+    padding: 24px 32px; display: flex; align-items: center;
+    justify-content: space-between; position: sticky; top: 0; z-index: 100;
+  }
+  .header-left  { display: flex; align-items: center; gap: 14px; }
+  .logo-mark {
+    width: 36px; height: 36px; background: var(--accent); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 14px; color: #fff;
+  }
+  .header-title { font-size: 16px; font-weight: 600; letter-spacing: -0.3px; }
+  .header-date  { font-size: 12px; color: var(--text2); font-family: 'IBM Plex Mono', monospace; }
+
+  .stats-bar {
+    background: var(--bg2); border-bottom: 1px solid var(--border);
+    padding: 16px 32px; display: flex; gap: 32px; align-items: center; overflow-x: auto;
+  }
+  .stats-group   { display: flex; gap: 24px; align-items: center; }
+  .stats-divider { width: 1px; height: 32px; background: var(--border); flex-shrink: 0; }
+  .big-stat      { display: flex; flex-direction: column; align-items: center; }
+  .big-stat .num { font-family: 'IBM Plex Mono', monospace; font-size: 24px; font-weight: 500; line-height: 1; }
+  .big-stat .label { font-size: 11px; color: var(--text2); margin-top: 3px; }
+  .num-red    { color: var(--red); }
+  .num-orange { color: var(--orange); }
+  .num-blue   { color: var(--blue); }
+  .num-purple { color: var(--purple); }
+  .num-white  { color: var(--text); }
+  .stat-item  { display: flex; flex-direction: column; align-items: center; }
+  .stat-num   { font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 500; color: var(--text); }
+  .stat-label { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  .main { padding: 32px; max-width: 1400px; margin: 0 auto; }
+
+  .brief-section { margin-bottom: 40px; }
+  .section-title {
+    font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px;
+    margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .section-icon { font-size: 16px; }
+  .count-badge {
+    margin-left: auto; font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px; font-weight: 500;
+    background: var(--bg3); color: var(--text2); padding: 2px 8px; border-radius: 10px;
+  }
+
+  .items-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 12px;
+  }
+
+  .item-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 8px;
+    padding: 14px 16px; transition: border-color .15s, transform .15s;
+    border-left: 3px solid transparent;
+  }
+  .item-card:hover { transform: translateY(-1px); border-color: var(--accent); }
+  .rel-high   { border-left-color: var(--red); }
+  .rel-medium { border-left-color: var(--orange); }
+  .rel-low    { border-left-color: var(--border); }
+
+  .item-header { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; align-items: center; }
+
+  .rel-badge {
+    font-size: 10px; font-weight: 600; letter-spacing: .5px;
+    padding: 2px 7px; border-radius: 4px; text-transform: uppercase;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .rel-high   .rel-badge { background: var(--red-dim);    color: var(--red); }
+  .rel-medium .rel-badge { background: var(--orange-dim); color: var(--orange); }
+  .rel-low    .rel-badge { background: var(--bg3);        color: var(--text3); }
+
+  .cat-badge    { font-size: 10px; padding: 2px 7px; border-radius: 4px; background: var(--blue-dim);   color: var(--blue); }
+  .kev-badge    { font-size: 10px; padding: 2px 7px; border-radius: 4px; background: #3d1a00;           color: #ff6b35; font-weight: 700; }
+  .action-badge { font-size: 10px; padding: 2px 7px; border-radius: 4px; background: #2d1f0d;           color: var(--orange); font-weight: 600; }
+  .cvss-badge   { font-size: 10px; font-family: 'IBM Plex Mono', monospace; padding: 2px 7px; border-radius: 4px; background: var(--bg3); }
+
+  .item-title { font-size: 13px; font-weight: 500; margin-bottom: 6px; line-height: 1.45; }
+  .item-title a { color: var(--text); text-decoration: none; }
+  .item-title a:hover { color: var(--blue); }
+  .item-summary { font-size: 12px; color: var(--text2); line-height: 1.5; margin-bottom: 6px; }
+
+  .affected-row { font-size: 11px; color: var(--text3); margin-bottom: 6px; }
+  .affected-tag {
+    display: inline-block; font-size: 10px; font-family: 'IBM Plex Mono', monospace;
+    padding: 1px 5px; border-radius: 3px;
+    background: var(--purple-dim); color: var(--purple); margin-right: 3px;
+  }
+
+  .item-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .source-tag, .date-tag { font-size: 11px; color: var(--text3); font-family: 'IBM Plex Mono', monospace; }
+  .cve-tag {
+    font-size: 10px; font-family: 'IBM Plex Mono', monospace;
+    padding: 1px 6px; border-radius: 3px;
+    background: var(--green-dim); color: var(--green); text-decoration: none;
+  }
+  .cve-tag:hover { background: var(--green); color: #000; }
+
+  .empty-note {
+    padding: 32px; text-align: center; color: var(--text3); font-size: 13px;
+    border: 1px dashed var(--border); border-radius: 8px;
+  }
+
+  .site-footer {
+    margin-top: 40px; padding: 24px 32px; border-top: 1px solid var(--border);
+    color: var(--text3); font-size: 11px; font-family: 'IBM Plex Mono', monospace;
+    display: flex; justify-content: space-between;
+  }
+
+  @media (max-width: 768px) {
+    .stats-bar, .site-header { padding: 14px 16px; }
+    .main { padding: 16px; }
+    .items-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-left">
+    <div class="logo-mark">SB</div>
+    <div>
+      <div class="header-title">Security Briefing</div>
+      <div class="header-date">2026년 12월 27일 11:03 KST</div>
+    </div>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stats-group">
+    <div class="big-stat"><span class="num num-white">45</span><span class="label">총 수집</span></div>
+    <div class="big-stat"><span class="num num-red">0</span><span class="label">긴급</span></div>
+    <div class="big-stat"><span class="num num-orange">0</span><span class="label">모니터링</span></div>
+    <div class="big-stat"><span class="num num-blue">0</span><span class="label">조치 필요</span></div>
+    <div class="big-stat"><span class="num num-purple">0</span><span class="label">KEV 등재</span></div>
+  </div>
+  <div class="stats-divider"></div>
+  <div class="stats-group"><div class="stat-item"><span class="stat-num">45</span><span class="stat-label">기타</span></div></div>
+</div>
+
+<main class="main">
+  <section class="brief-section"><p class="empty-note">긴급 항목 없음</p></section>
+  <section class="brief-section"><p class="empty-note">모니터링 항목 없음</p></section>
+  
+      <section class="brief-section section-low">
+        <h2 class="section-title"><span class="section-icon">⚪</span>참고 <span class="count-badge">45</span></h2>
+        <div class="items-grid">
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-160136" target="_blank" rel="noopener">CVE-2026-160136 - heshengtao super-agent-party Extension Management API extensions.py missing authentication</a>
+          </div>
+          <div class="item-summary">CVE-2026-160136 - heshengtao super-agent-party Ext</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-160136" target="_blank">CVE-2026-160136</a>
+            <span class="date-tag">2026-12-27</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-160135" target="_blank" rel="noopener">CVE-2026-160135 - Flowable flowable-app-rest flowable-ldap LDAPQueryBuilder.java buildQueryByUserId ldap injection</a>
+          </div>
+          <div class="item-summary">CVE-2026-160135 - Flowable flowable-app-rest flowa</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-160135" target="_blank">CVE-2026-160135</a>
+            <span class="date-tag">2026-12-27</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-160134" target="_blank" rel="noopener">CVE-2026-160134 - simalexan api-lambda-get-one-dynamodb index.js handler missing authentication</a>
+          </div>
+          <div class="item-summary">CVE-2026-160134 - simalexan api-lambda-get-one-dyn</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-160134" target="_blank">CVE-2026-160134</a>
+            <span class="date-tag">2026-12-27</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-138229" target="_blank" rel="noopener">CVE-2026-138229 - RapidChat 1.0.0 – Unauthenticated Exposure of Staff-Only Private Notes via Guest Conversation Preview</a>
+          </div>
+          <div class="item-summary">CVE-2026-138229 - RapidChat 1.0.0 – Unauthenticate</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-138229" target="_blank">CVE-2026-138229</a>
+            <span class="date-tag">2026-12-27</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-155842" target="_blank" rel="noopener">CVE-2026-155842 - ash: missing load of records returned by atomic Ash.update_many allows disclosure of fields hidden by field policies</a>
+          </div>
+          <div class="item-summary">CVE-2026-155842 - ash: missing load of records ret</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-155842" target="_blank">CVE-2026-155842</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-154312" target="_blank" rel="noopener">CVE-2026-154312 - ash: public-only field selection in Ash.Type.Struct allows disclosure of private fields hidden by field policies</a>
+          </div>
+          <div class="item-summary">CVE-2026-154312 - ash: public-only field selection</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-154312" target="_blank">CVE-2026-154312</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-154051" target="_blank" rel="noopener">CVE-2026-154051 - AshJsonApi related and relationship routes apply client filters as trusted input, disclosing private and policy-hidden data</a>
+          </div>
+          <div class="item-summary">CVE-2026-154051 - AshJsonApi related and relations</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-154051" target="_blank">CVE-2026-154051</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-147785" target="_blank" rel="noopener">CVE-2026-147785 - ash: unchecked at_path in Ash.Filter input parsing allows disclosure of private embedded attributes</a>
+          </div>
+          <div class="item-summary">CVE-2026-147785 - ash: unchecked at_path in Ash.Fi</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-147785" target="_blank">CVE-2026-147785</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-147603" target="_blank" rel="noopener">CVE-2026-147603 - ash: keyset cursors built before field policies in Ash.Actions.Read allow disclosure of protected field values</a>
+          </div>
+          <div class="item-summary">CVE-2026-147603 - ash: keyset cursors built before</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-147603" target="_blank">CVE-2026-147603</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-140865" target="_blank" rel="noopener">CVE-2026-140865 - ash: incomplete field-policy check of records returned by bulk actions allows disclosure of private attributes not selected by default</a>
+          </div>
+          <div class="item-summary">CVE-2026-140865 - ash: incomplete field-policy che</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-140865" target="_blank">CVE-2026-140865</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-133554" target="_blank" rel="noopener">CVE-2026-133554 - ash: nil actor short-circuit in Ash.Policy.FilterCheck allows anonymous access that forbid_if and authorize_unless policies forbid</a>
+          </div>
+          <div class="item-summary">CVE-2026-133554 - ash: nil actor short-circuit in </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133554" target="_blank">CVE-2026-133554</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-120617" target="_blank" rel="noopener">CVE-2026-120617 - Email::MIME::ContentType versions before 1.029 for Perl allow CPU exhaustion via headers with many parameters</a>
+          </div>
+          <div class="item-summary">CVE-2026-120617 - Email::MIME::ContentType version</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-120617" target="_blank">CVE-2026-120617</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-120616" target="_blank" rel="noopener">CVE-2026-120616 - Email::MIME versions from 1.954 before 1.955 for Perl do not apply the MAX_PARTS limit to the whole message, allowing memory exhaustion via nested multipart messages</a>
+          </div>
+          <div class="item-summary">CVE-2026-120616 - Email::MIME versions from 1.954 </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2024-4140" target="_blank">CVE-2024-4140</a> <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-120616" target="_blank">CVE-2026-120616</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-120615" target="_blank" rel="noopener">CVE-2026-120615 - Email::MIME versions before 1.955 for Perl do not recognise multipart delimiters after a bare carriage return, hiding message parts from filters</a>
+          </div>
+          <div class="item-summary">CVE-2026-120615 - Email::MIME versions before 1.95</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-120615" target="_blank">CVE-2026-120615</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-120614" target="_blank" rel="noopener">CVE-2026-120614 - Email::MIME::ContentType versions from 1.023 before 1.029 for Perl allow CPU exhaustion via long parameter values when building headers</a>
+          </div>
+          <div class="item-summary">CVE-2026-120614 - Email::MIME::ContentType version</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-120614" target="_blank">CVE-2026-120614</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-120610" target="_blank" rel="noopener">CVE-2026-120610 - Email::MIME versions before 1.955 for Perl allow memory exhaustion via large message parts in nested multipart messages</a>
+          </div>
+          <div class="item-summary">CVE-2026-120610 - Email::MIME versions before 1.95</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-120610" target="_blank">CVE-2026-120610</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-120609" target="_blank" rel="noopener">CVE-2026-120609 - Email::MIME versions before 1.955 for Perl accept any whitespace after a multipart boundary, hiding the content of message parts from filters</a>
+          </div>
+          <div class="item-summary">CVE-2026-120609 - Email::MIME versions before 1.95</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-120609" target="_blank">CVE-2026-120609</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-120608" target="_blank" rel="noopener">CVE-2026-120608 - Email::MIME versions before 1.955 for Perl decode RFC 2047 encoded words in Content-Type and Content-Transfer-Encoding headers, allowing hidden content to pass filters</a>
+          </div>
+          <div class="item-summary">CVE-2026-120608 - Email::MIME versions before 1.95</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-120608" target="_blank">CVE-2026-120608</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-120607" target="_blank" rel="noopener">CVE-2026-120607 - Email::MIME versions before 1.955 for Perl return a file name invented for an earlier message part from the filename method</a>
+          </div>
+          <div class="item-summary">CVE-2026-120607 - Email::MIME versions before 1.95</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-120607" target="_blank">CVE-2026-120607</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-120606" target="_blank" rel="noopener">CVE-2026-120606 - Email::MIME versions before 1.955 for Perl allow CPU exhaustion via long runs of whitespace in header values</a>
+          </div>
+          <div class="item-summary">CVE-2026-120606 - Email::MIME versions before 1.95</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-120606" target="_blank">CVE-2026-120606</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-120605" target="_blank" rel="noopener">CVE-2026-120605 - Email::MIME versions from 1.943 before 1.955 for Perl report malformed addresses as valid when the display name is encoded</a>
+          </div>
+          <div class="item-summary">CVE-2026-120605 - Email::MIME versions from 1.943 </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-120605" target="_blank">CVE-2026-120605</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-120604" target="_blank" rel="noopener">CVE-2026-120604 - Email::MIME versions before 1.955 for Perl do not return the content of message parts without headers, hiding it from filters</a>
+          </div>
+          <div class="item-summary">CVE-2026-120604 - Email::MIME versions before 1.95</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-120604" target="_blank">CVE-2026-120604</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-120603" target="_blank" rel="noopener">CVE-2026-120603 - Email::MIME versions before 1.955 for Perl collapse whitespace in folded Content-Type and Content-Disposition headers, hiding message parts from filters</a>
+          </div>
+          <div class="item-summary">CVE-2026-120603 - Email::MIME versions before 1.95</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-120603" target="_blank">CVE-2026-120603</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-120363" target="_blank" rel="noopener">CVE-2026-120363 - Email::MIME versions from 1.943 before 1.955 for Perl return extra addresses from header_str for an encoded display name that contains "=?"</a>
+          </div>
+          <div class="item-summary">CVE-2026-120363 - Email::MIME versions from 1.943 </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-120363" target="_blank">CVE-2026-120363</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://cvefeed.io/vuln/detail/CVE-2026-160421" target="_blank" rel="noopener">CVE-2026-160421 - SoapyRemote before 0.5.5 Divide By Zero via Empty Stream Channel List</a>
+          </div>
+          <div class="item-summary">CVE-2026-160421 - SoapyRemote before 0.5.5 Divide </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CVEfeed.io</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-160421" target="_blank">CVE-2026-160421</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/" target="_blank" rel="noopener">Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack</a>
+          </div>
+          <div class="item-summary">Orlando Health confirms disruption caused by AI-po</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 BleepingComputer</span>
+            
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/" target="_blank" rel="noopener">Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals</a>
+          </div>
+          <div class="item-summary">Coinbase confirms Christmas Day exploit after $80 </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 BleepingComputer</span>
+            
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/" target="_blank" rel="noopener">Kali Linux 2026.4 released with 5 new tools, GNOME 51</a>
+          </div>
+          <div class="item-summary">Kali Linux 2026.4 released with 5 new tools, GNOME</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 BleepingComputer</span>
+            
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html" target="_blank" rel="noopener">Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs</a>
+          </div>
+          <div class="item-summary">Nexi Breach Exposes Card Data From About 42,000 Tr</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 The Hacker News</span>
+            
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html" target="_blank" rel="noopener">WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data</a>
+          </div>
+          <div class="item-summary">WebRTC Skimmer May Have Stolen 32,000+ Supré Custo</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 The Hacker News</span>
+            
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.darkreading.com/events/virtual-event-know-your-attack-surface-getting-ahead-of-cyber-threats" target="_blank" rel="noopener">[VIRTUAL EVENT] Know Your Attack Surface: Getting Ahead of Cyber Threats</a>
+          </div>
+          <div class="item-summary">[VIRTUAL EVENT] Know Your Attack Surface: Getting </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Dark Reading</span>
+            
+            <span class="date-tag">2027-02-09</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://securityaffairs.com/206545/hacking/ai-powered-cyberattacks-hit-more-than-50-chinese-payment-firms.html" target="_blank" rel="noopener">AI-Powered Cyberattacks Hit More Than 50 Chinese Payment Firms</a>
+          </div>
+          <div class="item-summary">AI-Powered Cyberattacks Hit More Than 50 Chinese P</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Security Affairs</span>
+            
+            <span class="date-tag">2026-12-27</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://securityaffairs.com/206516/security/linux-tcp-exploit-chains-two-old-kernel-bugs-to-gain-remote-root-access.html" target="_blank" rel="noopener">Linux TCP Exploit Chains Two Old Kernel Bugs to Gain Remote Root Access</a>
+          </div>
+          <div class="item-summary">Linux TCP Exploit Chains Two Old Kernel Bugs to Ga</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Security Affairs</span>
+            
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://securityaffairs.com/206492/cyber-warfare-2/lazarus-rewrites-blindingcan-backdoor-after-intrusion-in-japan.html" target="_blank" rel="noopener">Lazarus Rewrites BLINDINGCAN Backdoor After Intrusion in Japan</a>
+          </div>
+          <div class="item-summary">Lazarus Rewrites BLINDINGCAN Backdoor After Intrus</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Security Affairs</span>
+            
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://securityaffairs.com/206448/security/cve-2026-159651-google-uncovers-hidden-root-backdoor-in-linux-anacron.html" target="_blank" rel="noopener">CVE-2026-159651: Google Uncovers Hidden Root Backdoor in Linux Anacron</a>
+          </div>
+          <div class="item-summary">CVE-2026-159651: Google Uncovers Hidden Root Backd</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 Security Affairs</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-159651" target="_blank">CVE-2026-159651</a>
+            <span class="date-tag">2026-12-26</span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.crowdstrike.com/en-us/blog/artex-has-called-in-your-access-debt/" target="_blank" rel="noopener">ARTEX Has Called In Your Access Debt</a>
+          </div>
+          <div class="item-summary">ARTEX Has Called In Your Access Debt</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CrowdStrike</span>
+            
+            <span class="date-tag"></span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.crowdstrike.com/en-us/blog/investigate-ai-threats-falcon-guardian-crowdstrike-mcp/" target="_blank" rel="noopener">Investigate AI Threats with Falcon Guardian and CrowdStrike MCP</a>
+          </div>
+          <div class="item-summary">Investigate AI Threats with Falcon Guardian and Cr</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CrowdStrike</span>
+            
+            <span class="date-tag"></span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-cisa-logging-reference-architecture/" target="_blank" rel="noopener">CrowdStrike Capabilities Aligned to the CISA Logging Reference Architecture</a>
+          </div>
+          <div class="item-summary">CrowdStrike Capabilities Aligned to the CISA Loggi</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CrowdStrike</span>
+            
+            <span class="date-tag"></span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-falcon-platform-defends-against-nemesiis/" target="_blank" rel="noopener">How the Falcon Platform Defends Against CVE-2026-142748 (NemesIIS)</a>
+          </div>
+          <div class="item-summary">How the Falcon Platform Defends Against CVE-2026-1</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CrowdStrike</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748" target="_blank">CVE-2026-142748</a>
+            <span class="date-tag"></span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/" target="_blank" rel="noopener">New Details Emerge on VAPOR PANDA&rsquo;s Ongoing Global ARTEX Campaign</a>
+          </div>
+          <div class="item-summary">New Details Emerge on VAPOR PANDA&rsquo;s Ongoing </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CrowdStrike</span>
+            
+            <span class="date-tag"></span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-openclaw-research-exposes-llm-self-enforced-security-limitations/" target="_blank" rel="noopener">CrowdStrike&rsquo;s OpenClaw Research Exposes the Limits of LLM Self-Enforced Security</a>
+          </div>
+          <div class="item-summary">CrowdStrike&rsquo;s OpenClaw Research Exposes the </div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CrowdStrike</span>
+            
+            <span class="date-tag"></span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-named-market-shaper-gartner-emerging-market-quadrant-ai-trism-services/" target="_blank" rel="noopener">CrowdStrike Named a Market Shaper in the Gartner&reg; Emerging Market Quadrant for AI TRiSM Services as of November 2026</a>
+          </div>
+          <div class="item-summary">CrowdStrike Named a Market Shaper in the Gartner&r</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CrowdStrike</span>
+            
+            <span class="date-tag"></span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.crowdstrike.com/en-us/blog/rise-of-artex-how-security-leaders-must-respond/" target="_blank" rel="noopener">The Rise of ARTEX: How Security Leaders Must Respond</a>
+          </div>
+          <div class="item-summary">The Rise of ARTEX: How Security Leaders Must Respo</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CrowdStrike</span>
+            
+            <span class="date-tag"></span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/" target="_blank" rel="noopener">CrowdStrike Responds to Mass Opportunistic Exploitation of CVE-2026-142748 (NemesIIS) Globally</a>
+          </div>
+          <div class="item-summary">CrowdStrike Responds to Mass Opportunistic Exploit</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CrowdStrike</span>
+            <a class="cve-tag" href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748" target="_blank">CVE-2026-142748</a>
+            <span class="date-tag"></span>
+          </div>
+        </div>
+
+        <div class="item-card rel-low">
+          <div class="item-header">
+            <span class="rel-badge">참고</span>
+            <span class="cat-badge">기타</span>
+            
+          </div>
+          <div class="item-title">
+            <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-and-carnegie-mellon-cylab-autonomous-cyber-defense/" target="_blank" rel="noopener">CrowdStrike Partners with CMU's CyLab to Advance the Science of Autonomous Cyber Defense</a>
+          </div>
+          <div class="item-summary">CrowdStrike Partners with CMU's CyLab to Advance t</div>
+          
+          <div class="item-meta">
+            <span class="source-tag">📡 CrowdStrike</span>
+            
+            <span class="date-tag"></span>
+          </div>
+        </div></div>
+      </section>
+</main>
+
+<footer class="site-footer">
+  <span>Security Briefing · AI-augmented · RSS 52개 + NVD API + CISA KEV API</span>
+  <span>생성: 2026년 12월 27일 11:03 KST</span>
+</footer>
+
+</body>
+</html>
